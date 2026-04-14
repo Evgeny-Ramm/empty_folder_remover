@@ -13,14 +13,13 @@ import sys
 def delete_empty_folders(path, dry_run=False):
     """
     Рекурсивно удаляет пустые папки внутри path.
-    Возвращает количество удалённых папок.
+    Возвращает количество найденных (или удалённых) пустых папок.
     Если dry_run=True, только выводит, что было бы удалено.
     """
-    deleted_count = 0
+    found_count = 0
     # Обход снизу вверх: сначала обрабатываем самые глубокие папки
     for root, dirs, files in os.walk(path, topdown=False):
         # Проверяем, пуста ли текущая папка (root)
-        # os.listdir(root) возвращает список имён файлов/папок внутри root
         if not os.listdir(root):
             # Папка пуста
             if dry_run:
@@ -28,8 +27,8 @@ def delete_empty_folders(path, dry_run=False):
             else:
                 os.rmdir(root)
                 print(f"Удалено: {root}")
-                deleted_count += 1
-    return deleted_count
+            found_count += 1
+    return found_count
 
 def main():
     parser = argparse.ArgumentParser(
